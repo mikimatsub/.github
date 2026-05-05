@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Central Renovate config inherited by all of mikimatsub's repositories. Inherit it from any repo with: { \"extends\": [\"local>mikimatsub/.github:renovate-config\"] }",
+  "extends": [
+    "config:best-practices"
+  ],
+  "schedule": [
+    "before 9am on monday"
+  ],
+  "timezone": "America/New_York",
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 0
+}
