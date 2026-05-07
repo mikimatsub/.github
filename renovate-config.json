@@ -9,5 +9,21 @@
   ],
   "timezone": "America/New_York",
   "prConcurrentLimit": 5,
-  "prHourlyLimit": 0
+  "prHourlyLimit": 0,
+  "vulnerabilityAlerts": {
+    "description": "Vulnerability-driven updates bypass the 3-day soak window inherited from config:best-practices. Justification: when a CVE patch is published, the cost of a 3-day delay can outweigh the compromised-maintainer risk the soak guards against. Soak still applies to non-vulnerability updates.",
+    "minimumReleaseAge": "0 days",
+    "schedule": [
+      "at any time"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Suppress the abandoned-package flag for husky. Renovate's abandonmentThreshold heuristic is release-cadence-based; husky 9.x is intentionally release-stable (the project itself is active on GitHub). Suppression only affects the abandonment notice — version updates still flow normally.",
+      "matchPackageNames": [
+        "husky"
+      ],
+      "abandonmentThreshold": "10 years"
+    }
+  ]
 }
